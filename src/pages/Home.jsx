@@ -1,9 +1,15 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Camera, Mic, MessageSquare, Zap, Shield, Heart } from 'lucide-react'
+import { Camera, Mic, MessageSquare, Zap, Shield, Heart, Search, Activity, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const Home = () => {
+  const howItWorksRef = useRef(null)
+
+  const scrollToHowItWorks = () => {
+    howItWorksRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div className="flex flex-col gap-24 py-12">
       {/* Hero Section */}
@@ -47,7 +53,10 @@ const Home = () => {
           <Link to="/detection" className="px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold transition-all glow-primary active:scale-95">
             Get Started
           </Link>
-          <button className="px-8 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold transition-all active:scale-95">
+          <button 
+            onClick={scrollToHowItWorks}
+            className="px-8 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold transition-all active:scale-95"
+          >
             Learn More
           </button>
         </motion.div>
@@ -68,8 +77,40 @@ const Home = () => {
         <FeatureCard 
           icon={<MessageSquare className="text-accent" size={32} />}
           title="Empathetic Chat"
-          description="Gemini-powered chatbot that understands your mental state and responds with care."
+          description="Groq-powered chatbot that understands your mental state and responds with neural TTS."
         />
+      </section>
+
+      {/* How it Works Section */}
+      <section ref={howItWorksRef} className="flex flex-col gap-12 scroll-mt-24">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold mb-4">How EmotionAI Works</h2>
+          <p className="text-gray-400 max-w-2xl mx-auto">Our advanced pipeline combines three powerful AI engines to understand your emotional well-being from every angle.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+          {/* Connector Line (visible on desktop) */}
+          <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-primary/20 via-accent/20 to-secondary/20 -translate-y-1/2 -z-10" />
+          
+          <StepCard 
+            number="01"
+            icon={<Search className="text-primary" />}
+            title="Data Capture"
+            description="Our sensors securely analyze your facial expressions and voice tone in real-time right in your browser."
+          />
+          <StepCard 
+            number="02"
+            icon={<Activity className="text-accent" />}
+            title="Neural Fusion"
+            description="Our proprietary fusion engine merges multimodal signals into a unified Stress Index and Mental State."
+          />
+          <StepCard 
+            number="03"
+            icon={<Sparkles className="text-secondary" />}
+            title="AI Support"
+            description="Advanced Llama 3.1 models provide empathetic, high-speed feedback and personalized wellness exercises."
+          />
+        </div>
       </section>
 
       {/* Trust/Support Section */}
@@ -101,13 +142,33 @@ const Home = () => {
 const FeatureCard = ({ icon, title, description }) => (
   <motion.div 
     whileHover={{ y: -10 }}
-    className="p-8 rounded-3xl glass flex flex-col gap-4"
+    className="p-8 rounded-3xl glass flex flex-col gap-4 border border-white/5"
   >
     <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-2">
       {icon}
     </div>
-    <h3 className="text-xl font-bold">{title}</h3>
+    <h3 className="text-xl font-bold text-white">{title}</h3>
     <p className="text-gray-400 leading-relaxed">
+      {description}
+    </p>
+  </motion.div>
+)
+
+const StepCard = ({ number, icon, title, description }) => (
+  <motion.div 
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    className="relative p-8 rounded-3xl glass flex flex-col items-center text-center gap-4 border border-white/5 bg-background/50"
+  >
+    <div className="absolute -top-4 -left-4 w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center font-black text-white shadow-xl">
+      {number}
+    </div>
+    <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mb-2">
+      {icon}
+    </div>
+    <h3 className="text-xl font-bold text-white">{title}</h3>
+    <p className="text-sm text-gray-400 leading-relaxed">
       {description}
     </p>
   </motion.div>
